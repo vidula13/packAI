@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import TripCard from '@/components/TripCard'
+import LogoutButton from '@/components/LogoutButton'
 
 export const metadata = { title: 'My Trips — PackAI' }
 
@@ -33,9 +34,12 @@ export default async function TripsPage() {
           fontWeight: 600,
           color: 'var(--clay)'
         }}>✦ PackAI</span>
-        <span style={{ fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
-          {user.email}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <span style={{ fontSize: '0.85rem', color: 'var(--ink-muted)' }}>
+            {user.email}
+          </span>
+          <LogoutButton />
+        </div>
       </nav>
 
       <div style={{ maxWidth: '700px', margin: '0 auto', padding: '2rem' }}>

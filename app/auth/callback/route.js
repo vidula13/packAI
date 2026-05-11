@@ -58,5 +58,6 @@ export async function GET(request) {
   }
 
   // Session established — send to the main app
-  return NextResponse.redirect(`${origin}/wardrobe`)
+  // return NextResponse.redirect(`${origin}/wardrobe`)
+  return NextResponse.redirect(`${origin}/trips`)
 }
